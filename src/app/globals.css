@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --canvas: #ffffff;
+  --ink: #121212;
+  --muted: #6b6b6b;
+  --faint: #a3a3a3;
+  --line: #e7e7e7;
+  --soft: #f5f5f5;
+  --card: #ffffff;
+  --navy: #0f1e33;
+  --coral: #e5574f;
+  color-scheme: light;
+}
+
+.dark {
+  --canvas: #0a0d14;
+  --ink: #eef0f4;
+  --muted: #98a1b0;
+  --faint: #5d6677;
+  --line: #1e2531;
+  --soft: #10151f;
+  --card: #0e131c;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-soft: var(--soft);
+  --color-card: var(--card);
+  --color-navy: var(--navy);
+  --color-coral: var(--coral);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-bricolage);
+}
+
+html {
+  scroll-padding-top: 6rem;
+}
+
+body {
+  background: var(--canvas);
+  color: var(--ink);
+}
+
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes holo-spin {
+  to {
+    --angle: 360deg;
+  }
+}
+
+.traveling main [class*="backdrop-blur"],
+.traveling #contact [class*="backdrop-blur"] {
+  backdrop-filter: none !important;
+}
+@layer components {
+  .holo-border {
+    background: conic-gradient(from var(--angle), var(--coral), #c6ff3d, #23d5ff, #ff3db8, var(--coral));
+    animation: holo-spin 6s linear infinite;
+  }
+
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--ink);
+  }
+
+  .spotlight::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s;
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 50%),
+      color-mix(in srgb, var(--accent, var(--coral)) 22%, transparent),
+      transparent 60%
+    );
+  }
+
+  .spotlight:hover::before {
+    opacity: 1;
+  }
+
+  .spotlight > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .label {
+    font-family: var(--font-geist-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+}
+
+::selection {
+  background: var(--coral);
+  color: #fff;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: theme-reveal 0.9s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--reveal-x, 50%) var(--reveal-y, 0%));
+  }
+  to {
+    clip-path: circle(var(--reveal-r, 150vmax) at var(--reveal-x, 50%) var(--reveal-y, 0%));
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
