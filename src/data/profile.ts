@@ -10,10 +10,14 @@ export const profile = {
   timezone: "Asia/Kolkata",
   totalExperience: "Jul 2022 — Present",
   linkedinNetwork: "500+ connections · 800+ followers",
-  // TODO: replace email & github with your personal handles if needed
-  email: "your.email@example.com",
+  // ╔══════════════════════════════════════════════════════════════╗
+  // ║ TODO  ▶▶▶  FILL THESE 2 PLACEHOLDERS BEFORE GOING LIVE  ◀◀◀  ║
+  // ╚══════════════════════════════════════════════════════════════╝
+  // FIXME(1/2): put your real email between the quotes 👇
+  email: "ranavinit6834@gmail.com", // <<<<<<<<<< PLACEHOLDER — REPLACE ME
   linkedin: "https://www.linkedin.com/in/vinit-rana/",
-  github: "https://github.com/your-handle",
+  // FIXME(2/2): put your real GitHub profile URL between the quotes 👇
+  github: "https://github.com/Vinit-rana", // <<<<<<<<<< PLACEHOLDER — REPLACE ME (e.g. https://github.com/Vinit-rana)
   resume: "/Vinit-Rana-Resume.pdf",
   builds: ["scalable APIs.", "real-time apps.", "payment flows.", "AI features.", "mobile apps."],
   heroIntro:
